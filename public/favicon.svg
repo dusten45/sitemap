@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .mark { stroke: #000000; }
+    .dot { fill: #000000; }
+    @media (prefers-color-scheme: dark) {
+      .mark { stroke: #f5f5f5; }
+      .dot { fill: #f5f5f5; }
+    }
+  </style>
+  <rect class="mark" x="4" y="4" width="24" height="24" rx="5" stroke-width="2" />
+  <circle class="dot" cx="11.5" cy="11.5" r="2" />
+  <path class="mark" d="M16.5 11.5H22.5M11.5 16.5V21H16.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="dot" cx="20.5" cy="21" r="2" />
+</svg>

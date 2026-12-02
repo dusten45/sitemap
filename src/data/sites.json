@@ -1,0 +1,60 @@
+[
+  {
+    "label": "hhajae.com",
+    "site": {
+      "name": "Portfolio",
+      "url": "https://hhajae.com",
+      "description": "Personal portfolio and projects.",
+      "icon": "user",
+      "category": "Personal",
+      "status": "development"
+    },
+    "children": [
+      {
+        "label": "sites.hhajae.com",
+        "site": {
+          "name": "Site Directory",
+          "url": "https://sites.hhajae.com",
+          "description": "A directory of my websites, services, and experiments.",
+          "icon": "compass",
+          "category": "Infrastructure",
+          "status": "development",
+          "githubUrl": "https://github.com/hhajae/site-directory"
+        }
+      },
+      {
+        "label": "services.hhajae.com",
+        "children": [
+          {
+            "label": "mdlogger.services.hhajae.com",
+            "site": {
+              "name": "MD Logger",
+              "url": "https://mdlogger.services.hhajae.com",
+              "description": "A logging service for Yu-Gi-Oh! Master Duel.",
+              "icon": "/icons/mdlogger.svg",
+              "category": "Services",
+              "status": "development",
+              "githubUrl": "https://github.com/hhajae/mdlogger"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "External",
+    "children": [
+      {
+        "label": "example.dev",
+        "site": {
+          "name": "Example Project",
+          "url": "https://example.dev",
+          "description": "An independent web project hosted on an external domain.",
+          "icon": "globe",
+          "category": "Labs",
+          "status": "active"
+        }
+      }
+    ]
+  }
+]
