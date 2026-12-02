@@ -5,6 +5,6 @@ export const SITE_CONFIG = {
   url: 'https://sites.hhajae.com',
   homepageUrl: 'https://hhajae.com',
   githubProfileUrl: 'https://github.com/dusten45',
-  sourceUrl: undefined as string | undefined,
+  sourceUrl: 'https://github.com/dusten45/sitemap',
   author: 'hhajae',
 } as const;

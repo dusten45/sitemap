@@ -18,7 +18,8 @@
           "description": "A directory of my websites, services, and experiments.",
           "icon": "compass",
           "category": "Infrastructure",
-          "status": "development"
+          "status": "development",
+          "githubUrl": "https://github.com/dusten45/sitemap"
         }
       },
       {
