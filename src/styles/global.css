@@ -1,0 +1,114 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-bg: #ffffff;
+  --color-fg: #000000;
+  --color-surface: #fafafa;
+  --color-surface-hover: #f5f5f5;
+  --color-muted: #525252;
+  --color-border: #e5e5e5;
+  --color-border-strong: #d4d4d4;
+  --color-ring: #000000;
+
+  --color-status-active-fg: #166534;
+  --color-status-active-bg: #f0fdf4;
+  --color-status-active-border: #bbf7d0;
+
+  --color-status-dev-fg: #92400e;
+  --color-status-dev-bg: #fffbeb;
+  --color-status-dev-border: #fde68a;
+
+  --color-status-archived-fg: #525252;
+  --color-status-archived-bg: #f5f5f5;
+  --color-status-archived-border: #e5e5e5;
+}
+
+.dark {
+  --color-bg: #0a0a0a;
+  --color-fg: #f5f5f5;
+  --color-surface: #141414;
+  --color-surface-hover: #1c1c1c;
+  --color-muted: #a3a3a3;
+  --color-border: #262626;
+  --color-border-strong: #404040;
+  --color-ring: #f5f5f5;
+
+  --color-status-active-fg: #86efac;
+  --color-status-active-bg: #052e16;
+  --color-status-active-border: #14532d;
+
+  --color-status-dev-fg: #fcd34d;
+  --color-status-dev-bg: #451a03;
+  --color-status-dev-border: #78350f;
+
+  --color-status-archived-fg: #a3a3a3;
+  --color-status-archived-bg: #171717;
+  --color-status-archived-border: #262626;
+}
+
+@theme inline {
+  --font-sans:
+    'Geist Variable', 'Pretendard Variable', 'Pretendard', -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--color-bg);
+  --color-fg: var(--color-fg);
+  --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-ring: var(--color-ring);
+
+  --color-status-active-fg: var(--color-status-active-fg);
+  --color-status-active-bg: var(--color-status-active-bg);
+  --color-status-active-border: var(--color-status-active-border);
+
+  --color-status-dev-fg: var(--color-status-dev-fg);
+  --color-status-dev-bg: var(--color-status-dev-bg);
+  --color-status-dev-border: var(--color-status-dev-border);
+
+  --color-status-archived-fg: var(--color-status-archived-fg);
+  --color-status-archived-bg: var(--color-status-archived-bg);
+  --color-status-archived-border: var(--color-status-archived-border);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+[data-tree-toggle][aria-expanded='true'] [data-tree-chevron] {
+  transform: rotate(90deg);
+}
+
+.tree-children .tree-children .tree-children .tree-children {
+  margin-left: 0.5rem;
+  padding-left: 0.625rem;
+}

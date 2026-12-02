@@ -1,0 +1,35 @@
+---
+import { loadLucideIcon } from '@/lib/icons';
+
+const options = [
+  { value: 'light', label: 'Light theme', svg: loadLucideIcon('sun') },
+  { value: 'dark', label: 'Dark theme', svg: loadLucideIcon('moon') },
+  { value: 'system', label: 'System theme', svg: loadLucideIcon('monitor') },
+] as const;
+---
+
+<div
+  role="group"
+  aria-label="Theme"
+  class="inline-flex shrink-0 items-center rounded-md border border-border bg-surface p-0.5"
+>
+  {
+    options.map((option) => (
+      <button
+        type="button"
+        data-theme-option={option.value}
+        data-active="false"
+        aria-pressed="false"
+        aria-label={option.label}
+        title={option.label}
+        class="inline-flex size-6 cursor-pointer items-center justify-center rounded-sm text-muted transition-colors hover:text-fg data-[active=true]:bg-bg data-[active=true]:text-fg data-[active=true]:ring-1 data-[active=true]:ring-border-strong"
+      >
+        <span class="size-3.5 [&>svg]:size-full" set:html={option.svg} />
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  import '@/scripts/theme';
+</script>

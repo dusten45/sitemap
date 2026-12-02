@@ -1,0 +1,36 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-border bg-bg">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:px-6"
+  >
+    <p>&copy; {currentYear} {SITE_CONFIG.author}</p>
+
+    <div class="flex items-center gap-4">
+      <a
+        href={SITE_CONFIG.homepageUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono transition-colors hover:text-fg"
+      >
+        hhajae.com
+      </a>
+      {
+        SITE_CONFIG.sourceUrl && (
+          <a
+            href={SITE_CONFIG.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-fg"
+          >
+            Source
+          </a>
+        )
+      }
+    </div>
+  </div>
+</footer>
