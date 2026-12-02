@@ -35,7 +35,7 @@ const serializedPayload = serializeJsonForHtml(toClientPayload(data));
     />
 
     <section aria-label="Site directory list">
-      <GridView groupedSites={data.groupedSites} />
+      <GridView sites={data.sites} />
       <TreeView tree={data.tree} />
       <EmptyState totalSites={data.sites.length} />
     </section>

@@ -140,13 +140,9 @@ function initDirectory(): void {
     '[data-empty-no-matches]',
   );
 
-  const categorySections = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-category-section]'),
-  ).map((section) => ({
-    section,
-    countEl: section.querySelector<HTMLElement>('[data-category-count]'),
-    cards: Array.from(section.querySelectorAll<HTMLElement>('[data-site-card]')),
-  }));
+  const siteCards = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-site-card]'),
+  );
 
   const treeRefs = new Map<string, TreeNodeRefs>();
   document
@@ -303,18 +299,9 @@ function initDirectory(): void {
     }
 
     if (!hasNoSites) {
-      for (const { section, countEl, cards } of categorySections) {
-        let visibleCards = 0;
-        for (const card of cards) {
-          const siteId = card.dataset.siteId ?? '';
-          const visible = matchedSiteIds.has(siteId);
-          card.hidden = !visible;
-          if (visible) visibleCards += 1;
-        }
-        section.hidden = visibleCards === 0;
-        if (countEl) {
-          countEl.textContent = String(visibleCards);
-        }
+      for (const card of siteCards) {
+        const siteId = card.dataset.siteId ?? '';
+        card.hidden = !matchedSiteIds.has(siteId);
       }
 
       for (const rootNode of payload.tree) {

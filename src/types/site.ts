@@ -46,16 +46,10 @@ export interface ResolvedTreeNode {
   children: ResolvedTreeNode[];
 }
 
-export interface CategoryGroup {
-  category: string;
-  sites: DirectorySite[];
-}
-
 export interface DirectoryData {
   tree: ResolvedTreeNode[];
   sites: DirectorySite[];
   categories: string[];
-  groupedSites: CategoryGroup[];
 }
 
 export interface ClientSiteIndex {

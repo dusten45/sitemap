@@ -1,7 +1,6 @@
 import rawSites from '@/data/sites.json';
 import { resolveSiteIcon } from '@/lib/icons';
 import type {
-  CategoryGroup,
   ClientDirectoryPayload,
   ClientSiteIndex,
   ClientTreeNode,
@@ -301,29 +300,20 @@ export function loadDirectoryData(): DirectoryData {
   }
 
   const categories: string[] = [];
-  const categoryMap = new Map<string, DirectorySite[]>();
+  const categorySet = new Set<string>();
 
   for (const item of sites) {
     const cat = item.site.category;
-    let list = categoryMap.get(cat);
-    if (!list) {
+    if (!categorySet.has(cat)) {
+      categorySet.add(cat);
       categories.push(cat);
-      list = [];
-      categoryMap.set(cat, list);
     }
-    list.push(item);
   }
-
-  const groupedSites: CategoryGroup[] = categories.map((category) => ({
-    category,
-    sites: categoryMap.get(category) ?? [],
-  }));
 
   return {
     tree,
     sites,
     categories,
-    groupedSites,
   };
 }
 
