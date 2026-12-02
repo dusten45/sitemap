@@ -1,0 +1,50 @@
+---
+import type { SiteStatus } from '@/types/site';
+
+interface Props {
+  status: SiteStatus;
+  compact?: boolean;
+}
+
+const { status, compact = false } = Astro.props;
+
+const STATUS_META: Record<
+  SiteStatus,
+  { label: string; badgeClass: string; dotClass: string }
+> = {
+  active: {
+    label: 'Active',
+    badgeClass:
+      'border-status-active-border bg-status-active-bg text-status-active-fg',
+    dotClass: 'bg-status-active-fg',
+  },
+  development: {
+    label: 'In Development',
+    badgeClass:
+      'border-status-dev-border bg-status-dev-bg text-status-dev-fg',
+    dotClass: 'bg-status-dev-fg',
+  },
+  archived: {
+    label: 'Archived',
+    badgeClass:
+      'border-status-archived-border bg-status-archived-bg text-status-archived-fg',
+    dotClass: 'bg-status-archived-fg',
+  },
+};
+
+const meta = STATUS_META[status];
+---
+
+<span
+  class:list={[
+    'inline-flex shrink-0 items-center gap-1.5 rounded-full border font-medium whitespace-nowrap',
+    compact ? 'px-1.5 py-0.5 text-[11px] leading-none' : 'px-2 py-0.5 text-[11px] leading-tight',
+    meta.badgeClass,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class:list={['size-1.5 shrink-0 rounded-full', meta.dotClass]}
+  ></span>
+  <span>{meta.label}</span>
+</span>

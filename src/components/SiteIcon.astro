@@ -1,0 +1,44 @@
+---
+import { scopeSvgIds } from '@/lib/icons';
+import type { ResolvedIcon } from '@/types/site';
+
+interface Props {
+  icon: ResolvedIcon;
+  size?: 'sm' | 'md';
+  scopeId?: string;
+  muted?: boolean;
+}
+
+const { icon, size = 'md', scopeId = 'icon', muted = false } = Astro.props;
+
+const boxClass = size === 'sm' ? 'size-6 rounded' : 'size-9 rounded-md';
+const innerClass = size === 'sm' ? 'size-3.5' : 'size-5';
+const inlineSvg =
+  icon.type === 'lucide'
+    ? icon.svg
+    : icon.svg
+      ? scopeSvgIds(icon.svg, scopeId)
+      : undefined;
+---
+
+<div
+  class:list={[
+    'inline-flex shrink-0 items-center justify-center border border-border bg-surface',
+    boxClass,
+    muted ? 'text-muted' : 'text-fg',
+  ]}
+>
+  {
+    inlineSvg ? (
+      <span class:list={['[&>svg]:size-full', innerClass]} set:html={inlineSvg} />
+    ) : (
+      <img
+        src={icon.type === 'custom' ? icon.src : ''}
+        alt=""
+        class:list={['object-contain', innerClass]}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+</div>

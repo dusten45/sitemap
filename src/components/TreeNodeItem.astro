@@ -1,0 +1,132 @@
+---
+import SiteIcon from '@/components/SiteIcon.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { GITHUB_ICON_SVG, loadLucideIcon } from '@/lib/icons';
+import type { ResolvedTreeNode } from '@/types/site';
+
+interface Props {
+  node: ResolvedTreeNode;
+}
+
+const { node } = Astro.props;
+const hasChildren = node.children.length > 0;
+const isArchived = node.site?.site.status === 'archived';
+const chevronSvg = loadLucideIcon('chevron-right');
+const childrenListId = `tree-children-${node.id}`;
+---
+
+<li data-tree-item data-node-id={node.id} class="min-w-0">
+  <div class="flex items-start gap-1.5 py-0.5 sm:items-center sm:gap-2">
+    <div class="mt-1 inline-flex size-6 shrink-0 items-center justify-center sm:mt-0">
+      {
+        hasChildren ? (
+          <button
+            type="button"
+            data-tree-toggle={node.id}
+            aria-expanded="true"
+            aria-controls={childrenListId}
+            aria-label={`Collapse ${node.label}`}
+            class="inline-flex size-6 cursor-pointer items-center justify-center rounded text-muted transition-colors hover:bg-surface-hover hover:text-fg"
+          >
+            <span
+              data-tree-chevron
+              class="size-3.5 transition-transform duration-150 [&>svg]:size-full"
+              set:html={chevronSvg}
+            />
+          </button>
+        ) : (
+          <span
+            aria-hidden="true"
+            class="inline-block size-1.5 rounded-full bg-border-strong"
+          />
+        )
+      }
+    </div>
+
+    {
+      node.site && (
+        <div
+          data-tree-site-content
+          class="group relative flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-md px-2 py-1.5 transition-colors hover:bg-surface"
+        >
+          <div class="flex min-w-0 flex-1 items-center gap-2">
+            <SiteIcon
+              icon={node.site.resolvedIcon}
+              size="sm"
+              scopeId={`tree-${node.id}`}
+              muted={isArchived}
+            />
+            <div class="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <a
+                href={node.site.site.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  'font-mono text-xs font-medium break-all sm:text-sm sm:break-normal after:absolute after:inset-0 after:z-0 after:rounded-md focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-1 focus-visible:after:ring-offset-bg',
+                  isArchived ? 'text-muted group-hover:text-fg' : 'text-fg',
+                ]}
+              >
+                {node.label}
+              </a>
+              <span class="max-w-full truncate text-xs text-muted sm:text-sm">
+                {node.site.site.name}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <StatusBadge status={node.site.site.status} compact />
+            {node.site.site.githubUrl && (
+              <a
+                href={node.site.site.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${node.site.site.name} on GitHub`}
+                title="GitHub repository"
+                class="relative z-10 inline-flex size-6 shrink-0 items-center justify-center rounded border border-border bg-bg text-muted transition-colors hover:border-border-strong hover:bg-surface-hover hover:text-fg"
+              >
+                <span
+                  class="size-3.5 [&>svg]:size-full"
+                  set:html={GITHUB_ICON_SVG}
+                />
+              </a>
+            )}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      (!node.site || hasChildren) && (
+        <div
+          data-tree-group-content
+          hidden={Boolean(node.site)}
+          data-tree-group-toggle={hasChildren ? node.id : undefined}
+          class:list={[
+            'flex min-w-0 flex-1 items-center rounded-md px-2 py-1.5',
+            hasChildren && 'cursor-pointer select-none hover:bg-surface',
+          ]}
+        >
+          <span class="font-mono text-xs font-medium text-muted break-all sm:text-sm sm:break-normal">
+            {node.label}
+          </span>
+        </div>
+      )
+    }
+  </div>
+
+  {
+    hasChildren && (
+      <ul
+        id={childrenListId}
+        data-tree-children
+        role="list"
+        class="tree-children mt-0.5 ml-3 space-y-0.5 border-l border-border pl-3 sm:ml-3.5 sm:pl-5"
+      >
+        {node.children.map((child) => (
+          <Astro.self node={child} />
+        ))}
+      </ul>
+    )
+  }
+</li>

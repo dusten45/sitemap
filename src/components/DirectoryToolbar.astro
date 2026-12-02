@@ -1,0 +1,169 @@
+---
+import { loadLucideIcon } from '@/lib/icons';
+
+interface Props {
+  categories: string[];
+  totalSites: number;
+}
+
+const { categories, totalSites } = Astro.props;
+
+const searchSvg = loadLucideIcon('search');
+const clearSvg = loadLucideIcon('x');
+const gridSvg = loadLucideIcon('layout-grid');
+const treeSvg = loadLucideIcon('list-tree');
+const resetSvg = loadLucideIcon('rotate-ccw');
+
+const statusOptions = [
+  { value: '', label: 'All', dotClass: '' },
+  { value: 'active', label: 'Active', dotClass: 'bg-status-active-fg' },
+  {
+    value: 'development',
+    label: 'In Development',
+    dotClass: 'bg-status-dev-fg',
+  },
+  {
+    value: 'archived',
+    label: 'Archived',
+    dotClass: 'bg-status-archived-fg',
+  },
+] as const;
+
+const initialCountLabel = `Showing ${totalSites} of ${totalSites} ${totalSites === 1 ? 'site' : 'sites'}`;
+---
+
+<section aria-label="Directory controls" class="mb-6 space-y-4">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative flex-1 sm:max-w-md">
+      <label for="directory-search" class="sr-only">Search sites</label>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted [&>svg]:size-full"
+        set:html={searchSvg}
+      />
+      <input
+        id="directory-search"
+        data-search-input
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Search sites, domains, categories..."
+        class="h-9 w-full rounded-md border border-border bg-bg pr-8 pl-9 text-sm text-fg placeholder:text-muted transition-colors hover:border-border-strong focus:border-border-strong [&::-webkit-search-cancel-button]:hidden"
+      />
+      <button
+        type="button"
+        data-search-clear
+        hidden
+        aria-label="Clear search"
+        class="absolute top-1/2 right-1.5 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-muted transition-colors hover:bg-surface-hover hover:text-fg"
+      >
+        <span class="size-3.5 [&>svg]:size-full" set:html={clearSvg} />
+      </button>
+    </div>
+
+    <div
+      role="group"
+      aria-label="View mode"
+      class="inline-flex shrink-0 self-start rounded-md border border-border bg-surface p-0.5 sm:self-auto"
+    >
+      <button
+        type="button"
+        data-view-btn="grid"
+        data-active="true"
+        aria-pressed="true"
+        class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2.5 text-xs font-medium text-muted transition-colors hover:text-fg data-[active=true]:bg-bg data-[active=true]:text-fg data-[active=true]:ring-1 data-[active=true]:ring-border-strong"
+      >
+        <span class="size-3.5 [&>svg]:size-full" set:html={gridSvg} />
+        <span>Grid</span>
+      </button>
+      <button
+        type="button"
+        data-view-btn="tree"
+        data-active="false"
+        aria-pressed="false"
+        class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2.5 text-xs font-medium text-muted transition-colors hover:text-fg data-[active=true]:bg-bg data-[active=true]:text-fg data-[active=true]:ring-1 data-[active=true]:ring-border-strong"
+      >
+        <span class="size-3.5 [&>svg]:size-full" set:html={treeSvg} />
+        <span>Tree</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="space-y-2.5 border-y border-border py-3">
+    <div class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-3">
+      <span class="w-16 shrink-0 text-xs font-medium text-muted">Category</span>
+      <div
+        role="group"
+        aria-label="Filter by category"
+        class="flex flex-wrap items-center gap-1.5"
+      >
+        <button
+          type="button"
+          data-category-btn=""
+          data-active="true"
+          aria-pressed="true"
+          class="inline-flex h-7 cursor-pointer items-center rounded-md border border-border bg-bg px-2.5 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:text-fg data-[active=true]:border-fg data-[active=true]:bg-fg data-[active=true]:text-bg"
+        >
+          All
+        </button>
+        {
+          categories.map((category) => (
+            <button
+              type="button"
+              data-category-btn={category}
+              data-active="false"
+              aria-pressed="false"
+              class="inline-flex h-7 cursor-pointer items-center rounded-md border border-border bg-bg px-2.5 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:text-fg data-[active=true]:border-fg data-[active=true]:bg-fg data-[active=true]:text-bg"
+            >
+              {category}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-3">
+      <span class="w-16 shrink-0 text-xs font-medium text-muted">Status</span>
+      <div
+        role="group"
+        aria-label="Filter by status"
+        class="flex flex-wrap items-center gap-1.5"
+      >
+        {
+          statusOptions.map((option) => (
+            <button
+              type="button"
+              data-status-btn={option.value}
+              data-active={option.value === '' ? 'true' : 'false'}
+              aria-pressed={option.value === '' ? 'true' : 'false'}
+              class="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-bg px-2.5 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:text-fg data-[active=true]:border-fg data-[active=true]:bg-fg data-[active=true]:text-bg"
+            >
+              {option.dotClass && (
+                <span
+                  aria-hidden="true"
+                  class:list={['size-1.5 rounded-full', option.dotClass]}
+                />
+              )}
+              <span>{option.label}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="flex min-h-7 flex-wrap items-center justify-between gap-2 text-xs">
+    <p data-result-count aria-live="polite" aria-atomic="true" class="text-muted">
+      {initialCountLabel}
+    </p>
+    <button
+      type="button"
+      data-reset-filters
+      hidden
+      class="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-bg px-2.5 text-xs font-medium text-fg transition-colors hover:border-border-strong hover:bg-surface"
+    >
+      <span class="size-3 [&>svg]:size-full" set:html={resetSvg} />
+      <span>Reset filters</span>
+    </button>
+  </div>
+</section>

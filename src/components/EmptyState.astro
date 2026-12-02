@@ -1,0 +1,37 @@
+---
+import { loadLucideIcon } from '@/lib/icons';
+
+interface Props {
+  totalSites: number;
+}
+
+const { totalSites } = Astro.props;
+const resetSvg = loadLucideIcon('rotate-ccw');
+---
+
+<div
+  data-empty-no-sites
+  hidden={totalSites > 0}
+  class="rounded-lg border border-dashed border-border bg-surface px-6 py-12 text-center"
+>
+  <p class="text-sm font-medium text-fg">No sites listed yet.</p>
+</div>
+
+<div
+  data-empty-no-matches
+  hidden
+  class="rounded-lg border border-dashed border-border bg-surface px-6 py-12 text-center"
+>
+  <p class="text-sm font-medium text-fg">No matching sites found.</p>
+  <p class="mt-1 text-xs text-muted">
+    Try adjusting your search query or filters.
+  </p>
+  <button
+    type="button"
+    data-reset-filters
+    class="mt-4 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-bg px-3 text-xs font-medium text-fg transition-colors hover:border-border-strong hover:bg-surface-hover"
+  >
+    <span class="size-3.5 [&>svg]:size-full" set:html={resetSvg} />
+    <span>Reset filters</span>
+  </button>
+</div>

@@ -1,0 +1,21 @@
+---
+import TreeNodeItem from '@/components/TreeNodeItem.astro';
+import type { ResolvedTreeNode } from '@/types/site';
+
+interface Props {
+  tree: ResolvedTreeNode[];
+}
+
+const { tree } = Astro.props;
+---
+
+<div
+  id="tree-view"
+  data-tree-view
+  hidden
+  class="rounded-lg border border-border bg-bg p-2 sm:p-3"
+>
+  <ul role="list" class="space-y-0.5">
+    {tree.map((node) => <TreeNodeItem node={node} />)}
+  </ul>
+</div>

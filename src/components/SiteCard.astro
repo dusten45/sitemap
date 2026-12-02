@@ -1,0 +1,96 @@
+---
+import SiteIcon from '@/components/SiteIcon.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { GITHUB_ICON_SVG, loadLucideIcon } from '@/lib/icons';
+import type { DirectorySite } from '@/types/site';
+
+interface Props {
+  item: DirectorySite;
+}
+
+const { item } = Astro.props;
+const isArchived = item.site.status === 'archived';
+const externalSvg = loadLucideIcon('arrow-up-right');
+---
+
+<article
+  data-site-card
+  data-site-id={item.id}
+  class:list={[
+    'group relative flex h-full flex-col justify-between rounded-lg border p-4 transition-colors',
+    isArchived
+      ? 'border-border/80 bg-surface/70 hover:border-border-strong hover:bg-surface'
+      : 'border-border bg-bg hover:border-border-strong hover:bg-surface',
+  ]}
+>
+  <div>
+    <div class="flex items-start gap-3">
+      <SiteIcon
+        icon={item.resolvedIcon}
+        size="md"
+        scopeId={`grid-${item.id}`}
+        muted={isArchived}
+      />
+
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <h3
+            class:list={[
+              'truncate text-sm font-semibold tracking-tight',
+              isArchived ? 'text-muted group-hover:text-fg' : 'text-fg',
+            ]}
+          >
+            <a
+              href={item.site.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="after:absolute after:inset-0 after:z-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-bg"
+            >
+              {item.site.name}
+            </a>
+          </h3>
+          <span
+            aria-hidden="true"
+            class="size-3.5 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg [&>svg]:size-full"
+            set:html={externalSvg}
+          />
+        </div>
+
+        <p class="mt-0.5 truncate font-mono text-xs text-muted">
+          {item.displayDomain}
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-3 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-muted">
+      {item.site.description}
+    </p>
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-2 border-t border-border/70 pt-3">
+    <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+      <StatusBadge status={item.site.status} />
+      <span
+        class="truncate rounded border border-border px-1.5 py-0.5 text-[11px] font-medium text-muted"
+      >
+        {item.site.category}
+      </span>
+    </div>
+
+    {
+      item.site.githubUrl && (
+        <a
+          href={item.site.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${item.site.name} on GitHub`}
+          title="GitHub repository"
+          class="relative z-10 inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-bg px-2 py-1 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:bg-surface-hover hover:text-fg"
+        >
+          <span class="size-3.5 [&>svg]:size-full" set:html={GITHUB_ICON_SVG} />
+          <span class="sr-only sm:not-sr-only">GitHub</span>
+        </a>
+      )
+    }
+  </div>
+</article>
