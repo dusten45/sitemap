@@ -7,7 +7,7 @@
       "description": "Personal portfolio and projects.",
       "icon": "user",
       "category": "Personal",
-      "status": "development"
+      "status": "active"
     },
     "children": [
       {
@@ -18,41 +18,19 @@
           "description": "A directory of my websites, services, and experiments.",
           "icon": "compass",
           "category": "Infrastructure",
-          "status": "development",
-          "githubUrl": "https://github.com/hhajae/site-directory"
+          "status": "development"
         }
       },
       {
-        "label": "services.hhajae.com",
-        "children": [
-          {
-            "label": "mdlogger.services.hhajae.com",
-            "site": {
-              "name": "MD Logger",
-              "url": "https://mdlogger.services.hhajae.com",
-              "description": "A logging service for Yu-Gi-Oh! Master Duel.",
-              "icon": "/icons/mdlogger.svg",
-              "category": "Services",
-              "status": "development",
-              "githubUrl": "https://github.com/hhajae/mdlogger"
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "label": "External",
-    "children": [
-      {
-        "label": "example.dev",
+        "label": "mdlogger.hhajae.com",
         "site": {
-          "name": "Example Project",
-          "url": "https://example.dev",
-          "description": "An independent web project hosted on an external domain.",
-          "icon": "globe",
-          "category": "Labs",
-          "status": "active"
+          "name": "MDLogger",
+          "url": "https://mdlogger.hhajae.com",
+          "description": "A logging service for Yu-Gi-Oh! Master Duel.",
+          "icon": "/icons/mdlogger.svg",
+          "category": "Services",
+          "status": "active",
+          "githubUrl": "https://github.com/dusten45/MDLogger"
         }
       }
     ]
