@@ -15,3 +15,7 @@ dist/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local documentation
+AGENTS.md
+prd.md
